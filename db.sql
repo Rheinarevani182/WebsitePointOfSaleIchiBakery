@@ -1,0 +1,29 @@
+CREATE DATABASE pos_roti;
+USE pos_roti;
+
+-- TABEL PRODUK
+CREATE TABLE produk(
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100),
+  harga INT,
+  foto VARCHAR(255)
+);
+
+-- TABEL TRANSAKSI
+CREATE TABLE transaksi(
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  total INT,
+  metode VARCHAR(50),
+  tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- TABEL DETAIL TRANSAKSI
+CREATE TABLE detail(
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  transaksi_id INT,
+  produk_id INT,
+  nama VARCHAR(100),
+  qty INT,
+  harga INT,
+  subtotal INT
+);
